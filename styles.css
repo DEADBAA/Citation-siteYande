@@ -1,0 +1,132 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* если нужно по центру */
+  justify-content: start; /* или по необходимости */
+}
+
+.content {
+  display: grid;
+  grid-template-areas:
+    "search"
+    "list"
+    "details";
+  /* или по вашему макету */
+}
+
+.page {
+  display: flex;
+  align-items: center; /* по вертикали */
+  justify-content: center; /* по горизонтали */
+}
+
+.result__video-container {
+  width: 100%; /* или фиксированное значение */
+  height: 400px; /* по макету */
+  margin-bottom: 20px; /* отступ снизу */
+}
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content__list-item {
+  display: flex;
+  gap: 10px; /* или по макету */
+  margin-bottom: 10px;
+}
+.content__video-card-thumbnail {
+  width: 120px; /* под макет */
+  height: 80px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.content__video-card-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.content__video-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* число строк */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search-form__pseudo-checkbox {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #000;
+}
+.search-form__pseudo-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  display: none;
+}
+input[type="checkbox"]:checked + .search-form__pseudo-checkbox::after {
+  display: block;
+}
+
+.button {
+  border: 1px solid #000;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+.button:hover {
+  text-decoration: underline;
+}
+.button:active {
+  color: red; /* пример */
+}
+.button:focus {
+  outline: 2px solid blue;
+}
+
+.content__card-link_current {
+  background-color: #f0f0f0; /* или по макету */
+}
+
+.content__list-item:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #00f;
+}
+
+.content__card-link,
+.more-button,
+.search-form__submit-button {
+  cursor: pointer;
+}
+
+.preloader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex; /* или grid, для центрирования */
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.5); /* по желанию */
+}
+
